@@ -1,10 +1,13 @@
 <script setup>
+import { ref } from 'vue'
 const props = defineProps({
   modelo: {
     type: Object,
     required: true
   }
 })
+
+const vistaBarra = ref(true)
 
 function eliminarModelo() {
   emit('quitar-modelo', props.modelo)
@@ -14,34 +17,46 @@ function sacarModelo() {
   emit('cambiar-pop', props.modelo)
 }
 
+function modificarVistaBarra() {
+  vistaBarra.value = !vistaBarra.value
+}
 
 const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 </script>
 
 <template>
   <div class="simulador-container">
-    <aside class="barra-params">
-      <h2 class="titulo-params">Parametros</h2>
-      <ul class="lista-params">
-        <li>Parámetro 1</li>
-        <li>Parámetro 2</li>
-        <li>Parámetro 3</li>
-        <li>Parámetro 4</li>
-      </ul>
+    <div class="contenedor-barra">
+      <aside class="barra-params" v-show="vistaBarra">
+        <h2 class="titulo-params">Parametros</h2>
+        <ul class="lista-params">
+          <li>Parámetro 1</li>
+          <li>Parámetro 2</li>
+          <li>Parámetro 3</li>
+          <li>Parámetro 4</li>
+        </ul>
+        <button type="button" class="btn-simular">Simular</button>
+      </aside>
+      <button type="button" class="btn-colapsar" @click="modificarVistaBarra">
+        <span class="material-symbols-outlined">{{ vistaBarra ? 'chevron_left' : 'chevron_right' }}</span>
+      </button>
+    </div>
 
-      <button type="button" class="btn-simular">Simular</button>
-    </aside>
     <section class="zona-graficas">
+
       <header class="cabecera-graficas">
-        <button type="button" class="btn-cerrar" title="Cerrar simulación" @click="eliminarModelo">
-          ✕
+        <button type="button" class="btn-accion">
+          <span class="material-symbols-outlined">download</span>
         </button>
-        <button type="button" class="btn-cerrar" @click="sacarModelo">
-          <span class="material-symbols-outlined">{{props.modelo.flotante ? 'pip_exit' : 'picture_in_picture'}}</span>
+        <button type="button" class="btn-accion" @click="sacarModelo">
+          <span class="material-symbols-outlined">{{ props.modelo.flotante ? 'pip_exit' : 'picture_in_picture' }}</span>
+        </button>
+        <button type="button" class="btn-accion" @click="eliminarModelo">
+          <span class="material-symbols-outlined">close</span>
         </button>
       </header>
 
-      <div class="placeholder-graficas">
+    <div class="placeholder-graficas">
         TODO: Aquí se mostrarán las gráficas
       </div>
     </section>
@@ -55,21 +70,49 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
   flex: 1;
   box-sizing: border-box;
   border: 1px solid #000000;
-  padding: 10px;
   overflow: hidden;
-  background-color: #ffffff;
   height: 100%;
+}
+
+.contenedor-barra {
+  position: relative;
+  display: flex;
 }
 
 .barra-params {
   background-color: #c8d1d9;
-  max-width: 25%;
   width: 220px;
   min-width: 180px;
+  height: 100%;
   padding: 1rem;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  border-right: 1px solid #000000;
+}
+
+.btn-colapsar {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 44px;
+  padding: 0;
+  background-color: #c8d1d9;
+  color: #000000;
+  border: none;
+  border-radius: 0 12px 12px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.btn-colapsar .material-symbols-outlined {
+  font-size: 18px;
+  line-height: 1;
 }
 
 .titulo-params {
@@ -78,9 +121,12 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 }
 
 .btn-simular {
-  margin-top: auto;      /* Lo mantiene abajo del todo */
-  align-self: center;    /* Lo centra horizontalmente sin afectar a los demás elementos */
-  width: 90%;    /* Se ajusta al texto sin desbordar la barra lateral */
+  margin-top: auto;
+  /* Lo mantiene abajo del todo */
+  align-self: center;
+  /* Lo centra horizontalmente sin afectar a los demás elementos */
+  width: 90%;
+  /* Se ajusta al texto sin desbordar la barra lateral */
   padding: 0.5rem 1.5rem;
   background-color: #00a65c;
   color: #000000;
@@ -90,11 +136,6 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
   border: 1px solid #00a65c;
   border-radius: 51px;
   cursor: pointer;
-}
-
-.btn-simular:hover {
-  background-color: #008f4f;
-  border-color: #008f4f;
 }
 
 .zona-graficas {
@@ -107,17 +148,13 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 
 .cabecera-graficas {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   margin-bottom: 0.75rem;
+  gap: 10px;
 }
 
-.titulo-modelo {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.btn-cerrar {
+.btn-accion {
   background-color: #c8d1d9;
   color: #000000;
   border: none;
