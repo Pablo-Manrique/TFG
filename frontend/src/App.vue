@@ -18,10 +18,10 @@ const manejarVista = async (sim) => {
 </script>
 
 <template>
-  <div class="app-layout">
+  <div class="app-layout flex-col">
     <BarraSuperior @anadir-modelo="manejarAnadirModelo" @cambiar-vista="manejarVista"/>
 
-    <main class="main-content">
+    <main class="main-content flex-col">
       <HomeView v-show="simulacion" ref="vista" />
       <AboutView v-show="!simulacion" />
     </main>
@@ -32,8 +32,6 @@ const manejarVista = async (sim) => {
 .app-layout {
   height: 100vh;
   width: 100%;
-  display: flex;
-  flex-direction: column;
 }
 
 .main-content {
@@ -41,8 +39,6 @@ const manejarVista = async (sim) => {
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
   overflow-y: auto;
 }
 </style>

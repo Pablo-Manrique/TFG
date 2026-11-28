@@ -1,11 +1,14 @@
 <script setup>
 import { ref } from 'vue'
+
 const props = defineProps({
   modelo: {
     type: Object,
     required: true
   }
 })
+
+const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 
 const vistaBarra = ref(true)
 
@@ -20,14 +23,12 @@ function sacarModelo() {
 function modificarVistaBarra() {
   vistaBarra.value = !vistaBarra.value
 }
-
-const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 </script>
 
 <template>
   <div class="simulador-container">
     <div class="contenedor-barra">
-      <aside class="barra-params" v-show="vistaBarra">
+      <aside class="barra-params flex-col" v-show="vistaBarra">
         <h2 class="titulo-params">Parametros</h2>
         <ul class="lista-params">
           <li>Parámetro 1</li>
@@ -35,28 +36,27 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
           <li>Parámetro 3</li>
           <li>Parámetro 4</li>
         </ul>
-        <button type="button" class="btn-simular">Simular</button>
+        <button type="button" class="btn-primario btn-simular">Simular</button>
       </aside>
-      <button type="button" class="btn-colapsar" @click="modificarVistaBarra">
+      <button type="button" class="btn-icono btn-colapsar" @click="modificarVistaBarra">
         <span class="material-symbols-outlined">{{ vistaBarra ? 'chevron_left' : 'chevron_right' }}</span>
       </button>
     </div>
 
-    <section class="zona-graficas">
-
+    <section class="zona-graficas flex-col">
       <header class="cabecera-graficas">
-        <button type="button" class="btn-accion">
+        <button type="button" class="btn-icono">
           <span class="material-symbols-outlined">download</span>
         </button>
-        <button type="button" class="btn-accion" @click="sacarModelo">
+        <button type="button" class="btn-icono" @click="sacarModelo">
           <span class="material-symbols-outlined">{{ props.modelo.flotante ? 'pip_exit' : 'picture_in_picture' }}</span>
         </button>
-        <button type="button" class="btn-accion" @click="eliminarModelo">
+        <button type="button" class="btn-icono" @click="eliminarModelo">
           <span class="material-symbols-outlined">close</span>
         </button>
       </header>
 
-    <div class="placeholder-graficas">
+      <div class="placeholder-graficas flex-center">
         TODO: Aquí se mostrarán las gráficas
       </div>
     </section>
@@ -67,11 +67,11 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 .simulador-container {
   display: flex;
   width: 100%;
+  height: 100%;
   flex: 1;
   box-sizing: border-box;
-  border: 1px solid #000000;
+  border: 1px solid var(--color-borde-oscuro);
   overflow: hidden;
-  height: 100%;
 }
 
 .contenedor-barra {
@@ -80,15 +80,13 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 }
 
 .barra-params {
-  background-color: #c8d1d9;
+  background-color: var(--color-panel);
   width: 220px;
   min-width: 180px;
   height: 100%;
   padding: 1rem;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid #000000;
+  border-right: 1px solid var(--color-borde-oscuro);
 }
 
 .btn-colapsar {
@@ -99,15 +97,8 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
   width: 18px;
   height: 44px;
   padding: 0;
-  background-color: #c8d1d9;
-  color: #000000;
-  border: none;
   border-radius: 0 12px 12px 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
+  z-index: var(--z-panel-toggle);
 }
 
 .btn-colapsar .material-symbols-outlined {
@@ -122,28 +113,15 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 
 .btn-simular {
   margin-top: auto;
-  /* Lo mantiene abajo del todo */
   align-self: center;
-  /* Lo centra horizontalmente sin afectar a los demás elementos */
   width: 90%;
-  /* Se ajusta al texto sin desbordar la barra lateral */
   padding: 0.5rem 1.5rem;
-  background-color: #00a65c;
-  color: #000000;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-  border: 1px solid #00a65c;
-  border-radius: 51px;
-  cursor: pointer;
 }
 
 .zona-graficas {
   flex: 1;
   padding: 1rem 1.25rem;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
 }
 
 .cabecera-graficas {
@@ -154,27 +132,10 @@ const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
   gap: 10px;
 }
 
-.btn-accion {
-  background-color: #c8d1d9;
-  color: #000000;
-  border: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .placeholder-graficas {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--color-borde-suave);
   border-radius: 8px;
-  color: #64748b;
+  color: var(--color-texto-tenue);
 }
 </style>

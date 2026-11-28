@@ -44,8 +44,8 @@ defineExpose({
 </script>
 
 <template>
-  <div class="contenedor-simuladores">
-    <div v-for="modelo in modelosPantalla" :key="modelo.id" class="bloque-simulador">
+  <div class="contenedor-simuladores flex-col">
+    <div v-for="modelo in modelosPantalla" :key="modelo.id" class="bloque-simulador flex-col">
       <Simulador :modelo="modelo" @quitar-modelo="manejarQuitarModelo" @cambiar-pop="manejarPopUp"/>
     </div>
 
@@ -59,17 +59,12 @@ defineExpose({
 .contenedor-simuladores {
   height: 100%;
   width: 100%;
-  display: flex;
-  flex-direction: column;
 }
 
 .bloque-simulador {
   flex: 1 0 calc(50% - 0.5rem);
   min-height: calc(50% - 0.5rem);
   max-height: 100%;
-  display: flex;
-  flex-direction: column;
   box-sizing: border-box;
-  border-color: black;
 }
 </style>
