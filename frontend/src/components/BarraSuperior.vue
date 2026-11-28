@@ -2,27 +2,28 @@
 import { ref } from 'vue';
 
 const isOpen = ref(false);
-// TODO: Modificar por un JSON cargado con cada modelo posible
-const options = ['basic', 'HR-loadparams']
+// Quitamos el '' inicial para que no salga un hueco vacío arriba
+const options = ['basic', 'HR-loadparams'];
+
+const emit = defineEmits(['anadir-modelo', 'cambiar-vista']);
 
 function seleccionarModelo(option) {
   isOpen.value = false;
-  emit('anadir-modelo', option)
+  emit('anadir-modelo', option);
 }
 
 function cambiarVista(option) {
   isOpen.value = false;
-  emit('cambiar-vista', option)
+  emit('cambiar-vista', option);
 }
-
-const emit = defineEmits(['anadir-modelo', 'cambiar-vista'])
 </script>
 
 <template>
   <header class="navbar">
     <img src="/images/logo.png" alt="Logo Neun" class="logo" />
     <nav class="nav-links">
-      <button class="nav-button" @click="cambiarVista(true)">Simulaciones</button>
+      <button type="button" class="nav-button" @click="cambiarVista(true)">Simulaciones</button>
+
       <div class="dropdown-container">
         <button type="button" class="nav-button" @click="isOpen = !isOpen">
           Modelos
@@ -35,28 +36,25 @@ const emit = defineEmits(['anadir-modelo', 'cambiar-vista'])
             </button>
           </li>
         </ul>
-      </div>  
-      <button class="nav-button">Cargar Modelo</button>
-      <button class="nav-button" @click="cambiarVista(false)">Tutorial</button>
+      </div>
+
+      <button type="button" class="nav-button">Cargar Modelo</button>
+      <button type="button" class="nav-button" @click="cambiarVista(false)">Tutorial</button>
     </nav>
-    <!-- TODO: Modificar por la ayuda de navegacion si se acaba haciendo -->
     <img src="/images/logo.png" alt="Logo Neun" class="logo" />
   </header>
 </template>
 
 <style scoped>
 .navbar {
+  position: relative;
+  z-index: 100; /* Mantiene la barra y el desplegable por encima de Simulador */
   display: flex;
   align-items: center;
   justify-content: space-evenly;
   padding: 0.75rem 2rem;
   background-color: #72e7b3;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-}
-
-.logo-link {
-  display: flex;
-  align-items: center;
 }
 
 .logo {
@@ -71,55 +69,55 @@ const emit = defineEmits(['anadir-modelo', 'cambiar-vista'])
   gap: clamp(1rem, 4vw, 5rem);
 }
 
-.nav-button {
-  text-decoration: none;
-  background-color: #00a65c;
-  /* Color de fondo del botón */
-  color: #000000;
-  /* Color del texto */
-  font-weight: 600;
-  text-align: center;
-  width: 200px;
-  padding: 0.5rem 1rem;
-  border-radius: 51px;
-  border-color: #00a65c;
-}
-
-
-
-/* 1. El contenedor sirve de ancla */
 .dropdown-container {
   position: relative;
 }
 
-.dropdown-btn {
-  padding: 8px 16px;
+.nav-button {
+  position: relative;
+  z-index: 2; /* El botón queda POR ENCIMA del borde superior del menú */
+  box-sizing: border-box;
+  width: 200px;
+  padding: 0.5rem 1rem;
+  background-color: #00a65c;
+  color: #000000;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 51px;
+  border: 2px solid #007a43;
   cursor: pointer;
 }
 
-/* 2. El menú flota por encima de todo */
 .dropdown-menu {
   position: absolute;
-  top: 90%;
-  /* Se coloca justo debajo del botón */
+  top: 50%; /* Nace desde la mitad del botón hacia abajo */
   left: 0;
-  /* Alineado a la izquierda (usa right: 0 para alinear a la derecha) */
-  z-index: 1000;
-  /* Asegura que quede por encima de otros elementos */
-  margin: 4px 0 0 0;
-  padding: 4px 0;
+  z-index: 1; /* Queda POR DEBAJO del botón (z-index: 2) */
+  box-sizing: border-box;
+  width: 200px; /* Mismo ancho exacto que .nav-button */
+  margin: 0;
+  padding: 24px 0 8px 0; /* Deja espacio arriba para la mitad tapada por el botón */
   list-style: none;
-  background-color: #72e7b3;
-  min-width: 200px;
-  border-radius: 20px;
+  background-color: #5cd69f; /* Tono verde integrado con el botón */
+  border: 2px solid #007a43;
+  border-top: none;
+  border-radius: 0 0 22px 22px; /* Recto arriba (oculto) y redondo abajo */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
 }
 
 .dropdown-item {
   width: 100%;
   padding: 8px 16px;
-  text-align: left;
+  text-align: center;
+  font-weight: 500;
   background: none;
   border: none;
   cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(0, 166, 92, 0.25);
 }
 </style>
