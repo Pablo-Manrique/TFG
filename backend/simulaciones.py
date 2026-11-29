@@ -10,7 +10,7 @@ BUILD_DIR = ROOT_DIR / "build"
 # TODO: Acutalmente no funcionan los parámetros de entrada
 def ejecutar_simulacion(
     ejecutable: str,
-    configuracion: Optional[dict[str, dict[str, float]]]
+    configuracion: Optional[dict[str, float]]
 ):
     ruta_exe = BUILD_DIR / ejecutable
 
@@ -18,10 +18,9 @@ def ejecutar_simulacion(
         print(f"Error: No se encuentra el ejecutable {ruta_exe}")
         return None
 
-    archivo_salida = "out.txt"
-    ruta_salida = BUILD_DIR / archivo_salida
-
-    comando = [str(ruta_exe)]
+    comando = [str(ruta_exe)] + [
+        f"{clave}={valor}" for clave, valor in configuracion.items()
+    ]
 
     print(f"Ejecutando: {' '.join(comando)}")
     result = subprocess.run(

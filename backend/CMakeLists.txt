@@ -28,6 +28,7 @@ add_executable(chemicalSynapse src/chemicalSynapse.cpp)
 add_executable(linskerSynapse src/linskerSynapse.cpp)
 add_executable(STDPSynapse src/STDPSynapse.cpp)
 add_executable(HR-loadparams src/HR-loadparams.cpp)
+add_executable(hodkinHuxleyParams src/hodkinHuxleyParams.cpp)
 
 # # Linking equivalent to LDLIBS = -lyaml-cpp
 target_link_libraries(HR-loadparams yaml-cpp)

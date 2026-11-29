@@ -11,7 +11,7 @@ app = FastAPI(title="API de Simulación")
 
 # Llamada POST para que se pueda usar el body
 @app.post("/simular/{modelo}")
-def lanzar_neurona(modelo: str, configuracion: Optional[dict[str, dict[str, float]]]):
+def lanzar_neurona(modelo: str, configuracion: Optional[dict[str, float]]):
     datos_n1m = ejecutar_simulacion(modelo, configuracion)
     if datos_n1m is None:
         raise HTTPException(
