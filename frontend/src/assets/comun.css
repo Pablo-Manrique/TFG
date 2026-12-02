@@ -1,0 +1,63 @@
+:root {
+  /* Paleta de colores */
+  --color-primario: #00a65c;
+  --color-primario-borde: #007a43;
+
+  --color-navbar: #72e7b3;
+  --color-dropdown: #5cd69f;
+  --color-panel: #c8d1d9;
+
+  --color-fondo-blanco: #ffffff;
+  --color-texto: #000000;
+  --color-texto-claro: #ffffff;
+  --color-texto-tenue: #64748b;
+
+  /* Bordes */
+  --color-borde-oscuro: #000000;
+  --color-borde-suave: #cbd5e1;
+
+  /* Jerarquía de capas (z-index) */
+  --z-panel-toggle: 10;
+  --z-navbar: 100;
+  --z-ventana: 900;
+}
+
+/* Utilidades de disposición repetidas */
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.btn-primario {
+  background-color: var(--color-primario);
+  color: var(--color-texto);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 51px;
+  border: 2px solid var(--color-primario-borde);
+  cursor: pointer;
+}
+
+/* Botón cuadrado para iconos (Simulador y VentanaFlotante) */
+.btn-icono {
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-texto);
+  background: var(--color-panel);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
