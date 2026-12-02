@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import GraficaSimulacion from './GraficaSimulacion.vue'
 
 const props = defineProps({
   modelo: {
@@ -8,9 +9,57 @@ const props = defineProps({
   }
 })
 
+// TODO: Sustituir cuando se usen los parámetros por formulario
+const parametros = ref({
+  cm: 0.007854,
+  vna: 50.0,
+  vk: -77.0,
+  vl: -54.387,
+  gna: 0.94248,
+  gk: 0.282744,
+  gl: 0.0023562,
+  i_ext: 2.5
+})
+
 const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 
 const vistaBarra = ref(true)
+const datos_simulados = ref(null)
+const cargando = ref(false)
+const detalle = ref()
+const grafica = ref(null)
+
+const simular = async () => {
+  detalle.value = null
+  cargando.value = true
+  try {
+    const baseUrl = import.meta.env.VITE_API_URL
+    const response = await fetch(`${baseUrl}/simular/${props.modelo.nombre}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(parametros.value)
+    })
+
+    // Captura los errores 422 (modelo muerto) o 500 que devuelve FastAPI
+    if (!response.ok) {
+      if (response.status === 422) {
+        detalle.value = "Alguna de los parámetros ha matado el modelo, revisalos."
+      } else {
+        detalle.value = "Se ha producido un error interno en el servidor. Intentalo más tarde."
+      }
+      datos_simulados.value = null
+    } else {
+      datos_simulados.value = await response.json()
+    }
+  } catch {
+    detalle.value = 'No se ha podido conectar con el servidor.'
+    datos_simulados.value = null
+  } finally {
+    cargando.value = false
+  }
+}
 
 function eliminarModelo() {
   emit('quitar-modelo', props.modelo)
@@ -22,6 +71,10 @@ function sacarModelo() {
 
 function modificarVistaBarra() {
   vistaBarra.value = !vistaBarra.value
+}
+
+function descargar() {
+  grafica.value?.descargarPng(props.modelo.nombre)
 }
 </script>
 
@@ -36,7 +89,8 @@ function modificarVistaBarra() {
           <li>Parámetro 3</li>
           <li>Parámetro 4</li>
         </ul>
-        <button type="button" class="btn-primario btn-simular">Simular</button>
+        <button type="button" class="btn-primario btn-simular" :disabled="cargando" @click="simular()">{{ cargando ?
+          'Simulando...' : 'Simular' }}</button>
       </aside>
       <button type="button" class="btn-icono btn-colapsar" @click="modificarVistaBarra">
         <span class="material-symbols-outlined">{{ vistaBarra ? 'chevron_left' : 'chevron_right' }}</span>
@@ -45,7 +99,7 @@ function modificarVistaBarra() {
 
     <section class="zona-graficas flex-col">
       <header class="cabecera-graficas">
-        <button type="button" class="btn-icono">
+        <button type="button" class="btn-icono" :disabled="!datos_simulados" @click="descargar">
           <span class="material-symbols-outlined">download</span>
         </button>
         <button type="button" class="btn-icono" @click="sacarModelo">
@@ -56,8 +110,12 @@ function modificarVistaBarra() {
         </button>
       </header>
 
-      <div class="placeholder-graficas flex-center">
-        TODO: Aquí se mostrarán las gráficas
+      <GraficaSimulacion v-if="!cargando && !detalle && datos_simulados" ref="grafica" :datos="datos_simulados"
+        :titulo="props.modelo.nombre" />
+      <div v-else class="placeholder-graficas flex-center">
+        <p v-if="cargando">Ejecutando simulación...</p>
+        <p v-else-if="detalle" class="texto-error">{{ detalle }}</p>
+        <p v-else>Pulsa Simular para generar la gráfica</p>
       </div>
     </section>
   </div>

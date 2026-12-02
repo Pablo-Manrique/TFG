@@ -1,7 +1,7 @@
 <script setup>
 import BotonDesplegable from './BotonDesplegable.vue'
 
-const options = ['basic', 'HR-loadparams']
+const options = ['basic', 'hodkingHuxleyParams']
 
 const emit = defineEmits(['anadir-modelo', 'cambiar-vista'])
 

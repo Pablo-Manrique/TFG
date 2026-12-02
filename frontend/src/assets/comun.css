@@ -61,3 +61,10 @@
   height: 28px;
   border-radius: 6px;
 }
+
+.btn-primario:disabled,
+.btn-icono:disabled {
+  opacity: 0.65;
+  color: var(--color-texto);
+  cursor: not-allowed;
+}
