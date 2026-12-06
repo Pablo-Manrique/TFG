@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import GraficaSimulacion from './GraficaSimulacion.vue'
 import BocadilloInformacion from './BocadilloInformacion.vue';
 
@@ -10,24 +10,28 @@ const props = defineProps({
   }
 })
 
-// TODO: Sustituir cuando se usen los parámetros por formulario
-const valoresPorDefecto = {
-  cm: { valorDefecto: 0.007854, info: 'Informacion del parametro' },
-  vna: { valorDefecto: 50.0, info: 'Informacion del parametro' },
-  vk: { valorDefecto: -77.0, info: 'Informacion del parametro' },
-  vl: { valorDefecto: -54.387, info: 'Informacion del parametro' },
-  gna: { valorDefecto: 0.94248, info: 'Informacion del parametro' },
-  gk: { valorDefecto: 0.282744, info: 'Informacion del parametro' },
-  gl: { valorDefecto: 0.0023562, info: 'Informacion del parametro' },
-  i_ext: { valorDefecto: 2.5, info: 'Informacion del parametro' }
-}
+const valoresPorDefecto = ref({})
+const parametros = ref({})
 
 const crearParametrosIniciales = () =>
   Object.fromEntries(
-    Object.entries(valoresPorDefecto).map(([clave, config]) => [clave, config.valorDefecto])
+    Object.entries(valoresPorDefecto.value).map(([clave, config]) => [clave, config.valorDefecto])
   )
 
-const parametros = ref(crearParametrosIniciales())
+// NOTA: Guardar el modelo en public/data ayuda a una mejor escalabilidad en el despliegue
+onMounted(async () => {
+  try {
+    const response = await fetch(`/data/${props.modelo.nombre}.json`)
+    if (!response.ok) throw new Error('No se pudo cargar el JSON')
+
+    valoresPorDefecto.value = await response.json()
+    parametros.value = crearParametrosIniciales()
+  } catch (err) {
+    console.error('Error cargando los parámetros por defecto:', err)
+  }
+})
+
+
 
 const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 
@@ -103,10 +107,11 @@ function descargar() {
               <span class="material-symbols-outlined">refresh</span>
             </button>
           </div>
-          
+
           <div class="lista-params flex-col" @scroll="bocadillo?.cerrarInfo()">
             <div v-for="(_, clave) in parametros" :key="clave" class="campo">
-              <button type="button" class="btn-icono btn-info" @click.stop="bocadillo?.alternarInfo(clave, valoresPorDefecto[clave]?.info, $event)">
+              <button type="button" class="btn-icono btn-info"
+                @click.stop="bocadillo?.alternarInfo(clave, valoresPorDefecto[clave]?.info, $event)">
                 <span class="material-symbols-outlined">info</span>
               </button>
               <label :for="`param-${clave}`" class="campo-nombre">{{ clave }}</label>
@@ -114,8 +119,8 @@ function descargar() {
             </div>
           </div>
 
-            <button type="submit" class="btn-primario btn-simular" :disabled="cargando">{{ cargando ?
-          'Simulando...' : 'Simular' }}</button>
+          <button type="submit" class="btn-primario btn-simular" :disabled="cargando">{{ cargando ?
+            'Simulando...' : 'Simular' }}</button>
         </form>
       </aside>
 
@@ -146,7 +151,7 @@ function descargar() {
       </div>
     </section>
 
-    <BocadilloInformacion ref="bocadillo"/>
+    <BocadilloInformacion ref="bocadillo" />
   </div>
 </template>
 

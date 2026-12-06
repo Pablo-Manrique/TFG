@@ -1,7 +1,20 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import BotonDesplegable from './BotonDesplegable.vue'
 
-const options = ['basic', 'hodkingHuxleyParams']
+const options = ref([])
+
+onMounted(async () => {
+  try {
+    const response = await fetch('/data/modelos.json')
+    if (!response.ok) throw new Error('No se pudo cargar el JSON')
+
+    const data = await response.json()
+    options.value = data.modelos || []
+  } catch (err) {
+    console.error('Error cargando la lista de modelo:', err)
+  }
+})
 
 const emit = defineEmits(['anadir-modelo', 'cambiar-vista'])
 
