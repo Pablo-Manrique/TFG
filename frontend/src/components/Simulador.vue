@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import GraficaSimulacion from './GraficaSimulacion.vue'
+import BocadilloInformacion from './BocadilloInformacion.vue';
 
 const props = defineProps({
   modelo: {
@@ -10,24 +11,32 @@ const props = defineProps({
 })
 
 // TODO: Sustituir cuando se usen los parámetros por formulario
-const parametros = ref({
-  cm: 0.007854,
-  vna: 50.0,
-  vk: -77.0,
-  vl: -54.387,
-  gna: 0.94248,
-  gk: 0.282744,
-  gl: 0.0023562,
-  i_ext: 2.5
-})
+const valoresPorDefecto = {
+  cm: { valorDefecto: 0.007854, info: 'Informacion del parametro' },
+  vna: { valorDefecto: 50.0, info: 'Informacion del parametro' },
+  vk: { valorDefecto: -77.0, info: 'Informacion del parametro' },
+  vl: { valorDefecto: -54.387, info: 'Informacion del parametro' },
+  gna: { valorDefecto: 0.94248, info: 'Informacion del parametro' },
+  gk: { valorDefecto: 0.282744, info: 'Informacion del parametro' },
+  gl: { valorDefecto: 0.0023562, info: 'Informacion del parametro' },
+  i_ext: { valorDefecto: 2.5, info: 'Informacion del parametro' }
+}
+
+const crearParametrosIniciales = () =>
+  Object.fromEntries(
+    Object.entries(valoresPorDefecto).map(([clave, config]) => [clave, config.valorDefecto])
+  )
+
+const parametros = ref(crearParametrosIniciales())
 
 const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
 
 const vistaBarra = ref(true)
 const datos_simulados = ref(null)
 const cargando = ref(false)
-const detalle = ref()
+const detalle = ref(null)
 const grafica = ref(null)
+const bocadillo = ref(null)
 
 const simular = async () => {
   detalle.value = null
@@ -61,6 +70,10 @@ const simular = async () => {
   }
 }
 
+const restablecer = () => {
+  parametros.value = crearParametrosIniciales()
+}
+
 function eliminarModelo() {
   emit('quitar-modelo', props.modelo)
 }
@@ -70,6 +83,7 @@ function sacarModelo() {
 }
 
 function modificarVistaBarra() {
+  bocadillo.value?.cerrarInfo()
   vistaBarra.value = !vistaBarra.value
 }
 
@@ -81,17 +95,30 @@ function descargar() {
 <template>
   <div class="simulador-container">
     <div class="contenedor-barra">
-      <aside class="barra-params flex-col" v-show="vistaBarra">
-        <h2 class="titulo-params">Parametros</h2>
-        <ul class="lista-params">
-          <li>Parámetro 1</li>
-          <li>Parámetro 2</li>
-          <li>Parámetro 3</li>
-          <li>Parámetro 4</li>
-        </ul>
-        <button type="button" class="btn-primario btn-simular" :disabled="cargando" @click="simular()">{{ cargando ?
+      <aside v-show="vistaBarra" class="barra-params flex-col">
+        <form class="formulario-params" @submit.prevent="simular">
+          <div class="cabecera-params">
+            <h2 class="titulo-params">Parametros</h2>
+            <button type="button" class="btn-icono" @click="restablecer">
+              <span class="material-symbols-outlined">refresh</span>
+            </button>
+          </div>
+          
+          <div class="lista-params flex-col" @scroll="bocadillo?.cerrarInfo()">
+            <div v-for="(_, clave) in parametros" :key="clave" class="campo">
+              <button type="button" class="btn-icono btn-info" @click.stop="bocadillo?.alternarInfo(clave, valoresPorDefecto[clave]?.info, $event)">
+                <span class="material-symbols-outlined">info</span>
+              </button>
+              <label :for="`param-${clave}`" class="campo-nombre">{{ clave }}</label>
+              <input :id="`param-${clave}`" v-model.number="parametros[clave]" type="number" step="any" required />
+            </div>
+          </div>
+
+            <button type="submit" class="btn-primario btn-simular" :disabled="cargando">{{ cargando ?
           'Simulando...' : 'Simular' }}</button>
+        </form>
       </aside>
+
       <button type="button" class="btn-icono btn-colapsar" @click="modificarVistaBarra">
         <span class="material-symbols-outlined">{{ vistaBarra ? 'chevron_left' : 'chevron_right' }}</span>
       </button>
@@ -118,6 +145,8 @@ function descargar() {
         <p v-else>Pulsa Simular para generar la gráfica</p>
       </div>
     </section>
+
+    <BocadilloInformacion ref="bocadillo"/>
   </div>
 </template>
 
@@ -135,16 +164,84 @@ function descargar() {
 .contenedor-barra {
   position: relative;
   display: flex;
+  flex-shrink: 0;
 }
 
 .barra-params {
   background-color: var(--color-panel);
-  width: 220px;
-  min-width: 180px;
+  width: 235px;
   height: 100%;
   padding: 1rem;
   box-sizing: border-box;
   border-right: 1px solid var(--color-borde-oscuro);
+}
+
+.formulario-params {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+}
+
+.cabecera-params {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.titulo-params {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.lista-params {
+  flex: 1;
+  min-height: 0;
+  gap: 1rem;
+  overflow-y: auto;
+  padding-right: 0.6rem;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+.campo-nombre {
+  flex-shrink: 0;
+  width: 46px;
+  font-weight: 600;
+}
+
+.campo input[type='number'] {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--color-borde-suave);
+  border-radius: 6px;
+}
+
+.btn-info {
+  color: var(--color-primario);
+  flex-shrink: 0;
+}
+
+.btn-simular {
+  margin-top: auto;
+  flex-shrink: 0;
+  align-self: center;
+  width: 90%;
+  padding: 0.5rem 1.5rem;
 }
 
 .btn-colapsar {
@@ -162,18 +259,6 @@ function descargar() {
 .btn-colapsar .material-symbols-outlined {
   font-size: 18px;
   line-height: 1;
-}
-
-.titulo-params {
-  margin: 0 0 0.75rem 0;
-  font-size: 1.15rem;
-}
-
-.btn-simular {
-  margin-top: auto;
-  align-self: center;
-  width: 90%;
-  padding: 0.5rem 1.5rem;
 }
 
 .zona-graficas {
