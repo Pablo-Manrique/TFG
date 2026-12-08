@@ -1,0 +1,26 @@
+{
+	"n_type": {
+		"valorDefecto": 0.007854,
+		"info": "Informacion del parametro"
+	},
+	"tau_p": {
+		"valorDefecto": 50.0,
+		"info": "Informacion del parametro"
+	},
+	"tau_q": {
+		"valorDefecto": -77.0,
+		"info": "Informacion del parametro"
+	},
+	"g_eca": {
+		"valorDefecto": -54.387,
+		"info": "Informacion del parametro"
+	},
+	"g_ecs": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"i_ext": {
+		"valorDefecto": 2.5,
+		"info": "Informacion del parametro"
+	}
+}

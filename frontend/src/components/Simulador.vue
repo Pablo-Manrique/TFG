@@ -223,6 +223,7 @@ function descargar() {
   flex-shrink: 0;
   width: 46px;
   font-weight: 600;
+  padding-right: 1rem;
 }
 
 .campo input[type='number'] {

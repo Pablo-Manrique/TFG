@@ -1,0 +1,210 @@
+{
+	"cm": {
+		"valorDefecto": 0.007854,
+		"info": "Informacion del parametro"
+	},
+	"van": {
+		"valorDefecto": 50.0,
+		"info": "Informacion del parametro"
+	},
+	"vk": {
+		"valorDefecto": -77.0,
+		"info": "Informacion del parametro"
+	},
+	"vca": {
+		"valorDefecto": -54.387,
+		"info": "Informacion del parametro"
+	},
+	"Gnat": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Gnap": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Ga": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Gd": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Glva": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Ghva": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vh_h": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vs_h": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"tau0_h": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"delta_h": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vh_r": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vs_r": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"tau0_r": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"delta_r": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vh_a": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vs_a": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"tau0_a": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"delta_a": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vh_b": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vs_b": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"tau0_b": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"delta_b": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vh_n": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vs_n": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"tau0_n": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"delta_n": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vh_e": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vs_e": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"tau0_e": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"delta_e": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vh_f": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"vs_f": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"tau0_f": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"delta_f": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Vh_m": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Vs_m": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Vh_c": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Vs_c": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Vh_d": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Vs_d": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"dv": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Inat": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Inap": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Ia": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Id": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Ilva": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"Ihva": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"i_ext": {
+		"valorDefecto": 2.5,
+		"info": "Informacion del parametro"
+	}
+}

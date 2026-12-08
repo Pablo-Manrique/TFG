@@ -1,7 +1,16 @@
 {
 	"modelos": [
 		"HodkingHuxley",
-		"Otro",
-		"Otro"
+		"Izhikevich",
+		"HindmarshRose",
+		"Vavoulis",
+		"VavoulisCGC",
+		"--- VavoulisCGCQ10 ---",
+		"RowatSelverston",
+		"Matsuoka",
+		"SimpleOscillator",
+		"---RulkovMap ---",
+		"---BistableRulkovMap ---",
+		"---FerdoMap ---"
 	]
 }

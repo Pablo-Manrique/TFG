@@ -1,0 +1,30 @@
+{
+	"tm": {
+		"valorDefecto": 0.007854,
+		"info": "Informacion del parametro"
+	},
+	"sf": {
+		"valorDefecto": 50.0,
+		"info": "Informacion del parametro"
+	},
+	"ts": {
+		"valorDefecto": -77.0,
+		"info": "Informacion del parametro"
+	},
+	"ss": {
+		"valorDefecto": -54.387,
+		"info": "Informacion del parametro"
+	},
+	"af": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"es": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"i_ext": {
+		"valorDefecto": 2.5,
+		"info": "Informacion del parametro"
+	}
+}
