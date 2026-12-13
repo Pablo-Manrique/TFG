@@ -23,7 +23,7 @@ inline std::map<std::string, double> parse_args(int argc, char **argv) {
 template <typename Model>
 typename Model::ConstructorArgs build_model_args(const std::map<std::string, double> &params, const std::string &prefix = "") {
   typename Model::ConstructorArgs args;
-  std::vector<std::string> param_names = Neuron::ParamName();
+  std::vector<std::string> param_names = Model::ParamNames();
 
   for (int i = 0; i < Model::n_parameters; ++i) {
     std::string key = prefix.empty() ? param_names[i] : prefix + "." + param_names[i];

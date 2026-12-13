@@ -2,14 +2,14 @@
 #include <RungeKutta4.h>
 #include <IzhikevichSystemWrapper.h>
 #include <iostream>
-#include "cli_parser.hpp"
+#include "args_parse.hpp"
 
 typedef RungeKutta4 Integrator;
 typedef IntegratedSystemWrapper<IzhikevichSystemWrapper<float>, Integrator> Neuron;
 
 
 int main(int argc, char **argv) {
-  auto params = parse_cli_args(argc, argv);
+  auto params = parse_args(argc, argv);
 
   auto args = build_model_args<Neuron>(params);
   double i_ext = params.at("i_ext");
