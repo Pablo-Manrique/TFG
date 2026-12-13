@@ -1,16 +1,16 @@
 {
 	"modelos": [
+		"BistableRulkovMap",
+		"FerdoMap",
+		"HindmarshRose",
 		"HodkingHuxley",
 		"Izhikevich",
-		"HindmarshRose",
+		"Matsuoka",
+		"RowatSelverston",
+		"RulkovMap",
+		"SimpleOscillator",
 		"Vavoulis",
 		"VavoulisCGC",
-		"--- VavoulisCGCQ10 ---",
-		"RowatSelverston",
-		"Matsuoka",
-		"SimpleOscillator",
-		"---RulkovMap ---",
-		"---BistableRulkovMap ---",
-		"---FerdoMap ---"
+		"VavoulisCGCQ10"
 	]
 }

@@ -1,18 +1,18 @@
 {
 	"beta": {
-		"valorDefecto": 0.007854,
+		"valorDefecto": 1.0,
 		"info": "Informacion del parametro"
 	},
 	"t1": {
-		"valorDefecto": 50.0,
+		"valorDefecto": 1.0,
 		"info": "Informacion del parametro"
 	},
 	"t2": {
-		"valorDefecto": -77.0,
+		"valorDefecto": 1.0,
 		"info": "Informacion del parametro"
 	},
 	"c": {
-		"valorDefecto": -54.387,
+		"valorDefecto": 1.0,
 		"info": "Informacion del parametro"
 	},
 	"i_ext": {
