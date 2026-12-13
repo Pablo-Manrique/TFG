@@ -15,20 +15,27 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(neun)
 
 # Añade los directorios de cabeceras de neun
-include_directories(${neun_SOURCE_DIR}/include)
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${neun_SOURCE_DIR}/include)
 
 # Flags for the compiler
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2 -I/usr/local/include/neun")
 
 # Executable
-add_executable(HR src/HR.cpp)
-add_executable(basic src/basic.cpp)
-add_executable(synapse src/synapse.cpp)
-add_executable(chemicalSynapse src/chemicalSynapse.cpp)
-add_executable(linskerSynapse src/linskerSynapse.cpp)
-add_executable(STDPSynapse src/STDPSynapse.cpp)
-add_executable(HR-loadparams src/HR-loadparams.cpp)
-add_executable(hodkingHuxleyParams src/hodkingHuxleyParams.cpp)
-
-# # Linking equivalent to LDLIBS = -lyaml-cpp
-target_link_libraries(HR-loadparams yaml-cpp)
+add_executable(synapse synapse/synapse.cpp)
+add_executable(chemicalSynapse synapse/chemicalSynapse.cpp)
+add_executable(linskerSynapse synapse/linskerSynapse.cpp)
+add_executable(STDPSynapse synapse/STDPSynapse.cpp)
+# add_executable(BistableRulvokMap src/BistableRulvokMap.cpp)
+# add_executable(FerdoMap src/FerdoMap.cpp)
+add_executable(HindmarshRose src/HindmarshRose.cpp)
+# add_executable(HodkingHuxley src/HodkingHuxley.cpp)
+# add_executable(Izhikevich src/Izhikevich.cpp)
+# add_executable(Matsuoka src/Matsuoka.cpp)
+# add_executable(RowatSelverston src/RowatSelverston.cpp)
+# add_executable(RulkovMap src/RulkovMap.cpp)
+# add_executable(SimpleOscillator src/SimpleOscillator.cpp)
+# add_executable(Vavoulis src/Vavoulis.cpp)
+# add_executable(VavoulisCGC src/VavoulisCGC.cpp)
+# add_executable(VavoulisCGCQ10 src/VavoulisCGCQ10.cpp)
