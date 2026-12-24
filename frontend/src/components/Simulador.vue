@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, shallowRef, onMounted, computed } from 'vue'
 import GraficaSimulacion from './GraficaSimulacion.vue'
 import BocadilloInformacion from './BocadilloInformacion.vue';
 
@@ -10,13 +10,53 @@ const props = defineProps({
   }
 })
 
+const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
+
+const vistaBarra = ref(true)
+const irAPrevia = ref(true)
+const cargando = ref(false)
+const detalle = ref(null)
+const grafica = ref(null)
+const bocadillo = ref(null)
+
 const valoresPorDefecto = ref({})
 const parametros = ref({})
 
+const simulacionActual = shallowRef(null)
+const simulacionAnterior = shallowRef(null)
+
 const crearParametrosIniciales = () =>
-  Object.fromEntries(
-    Object.entries(valoresPorDefecto.value).map(([clave, config]) => [clave, config.valorDefecto])
-  )
+  Object.fromEntries(Object.entries(valoresPorDefecto.value).map(([clave, config]) => [clave, config.valorDefecto]))
+
+// Comprueba si el parámetro ha sido modificado con respecto a la simulación anterior
+const cambioSimulado = (clave) => {
+  if (!simulacionActual.value || !simulacionAnterior.value) return false
+  return simulacionActual.value.parametros[clave] !== simulacionAnterior.value.parametros[clave]
+}
+
+// Comprueba si el parámetro ha sido modificado, pero todavía no simulado
+const cambioParaSimular = (clave) => {
+  if (!(clave in valoresPorDefecto.value)) return false
+  const referencia = simulacionVisible.value ? simulacionVisible.value.parametros[clave] : valoresPorDefecto.value[clave].valorDefecto
+  return parametros.value[clave] !== referencia
+}
+
+// Comprueba si el botón de simular se puede pulsar (debe haber algún cambio respecto a los parámetros anteriores)
+const puedeSimular = computed(() => {
+  const claves = Object.keys(parametros.value)
+  if (claves.length === 0) return false
+  if (!simulacionActual.value || detalle.value) return true
+  return claves.some((clave) => cambioParaSimular(clave))
+})
+
+const simulacionVisible = computed(() => 
+  irAPrevia.value ? simulacionActual.value : simulacionAnterior.value
+)
+
+const cambiosSegunDefecto = computed(() =>
+  Object.keys(parametros.value).some((clave) => parametros.value[clave] !== valoresPorDefecto.value[clave]?.valorDefecto)
+)
+
 
 // NOTA: Guardar el modelo en public/data ayuda a una mejor escalabilidad en el despliegue
 onMounted(async () => {
@@ -30,17 +70,6 @@ onMounted(async () => {
     console.error('Error cargando los parámetros por defecto:', err)
   }
 })
-
-
-
-const emit = defineEmits(['quitar-modelo', 'cambiar-pop'])
-
-const vistaBarra = ref(true)
-const datos_simulados = ref(null)
-const cargando = ref(false)
-const detalle = ref(null)
-const grafica = ref(null)
-const bocadillo = ref(null)
 
 const simular = async () => {
   detalle.value = null
@@ -62,16 +91,31 @@ const simular = async () => {
       } else {
         detalle.value = "Se ha producido un error interno en el servidor. Intentalo más tarde."
       }
-      datos_simulados.value = null
-    } else {
-      datos_simulados.value = await response.json()
+      return
     }
+
+    const nuevosDatos = await response.json()
+    simulacionAnterior.value = simulacionVisible.value
+    simulacionActual.value = {
+      parametros: { ...parametros.value },
+      datos: nuevosDatos
+    }
+    irAPrevia.value = true
+
   } catch {
     detalle.value = 'No se ha podido conectar con el servidor.'
-    datos_simulados.value = null
   } finally {
     cargando.value = false
   }
+}
+
+const cambioParametros = () => {
+  if(!simulacionAnterior.value || !simulacionActual.value) return
+
+  irAPrevia.value = !irAPrevia.value
+  const destino = irAPrevia.value ? simulacionActual.value : simulacionAnterior.value
+  parametros.value = { ...destino.parametros }
+  detalle.value = null
 }
 
 const restablecer = () => {
@@ -103,13 +147,19 @@ function descargar() {
         <form class="formulario-params" @submit.prevent="simular">
           <div class="cabecera-params">
             <h2 class="titulo-params">Parametros</h2>
-            <button type="button" class="btn-icono" @click="restablecer">
+            <button v-if="simulacionAnterior" type="button" class="btn-icono" @click="cambioParametros">
+              <span class="material-symbols-outlined">{{ irAPrevia ? 'undo' : 'redo' }}</span>
+            </button>
+            <button type="button" class="btn-icono" @click="restablecer" :disabled="!cambiosSegunDefecto">
               <span class="material-symbols-outlined">refresh</span>
             </button>
           </div>
 
           <div class="lista-params flex-col" @scroll="bocadillo?.cerrarInfo()">
-            <div v-for="(_, clave) in parametros" :key="clave" class="campo">
+            <div v-for="(_, clave) in parametros" :key="clave" class="campo" :class="{
+              'cambio-simulado': cambioSimulado(clave),
+              'cambio-para-simular': cambioParaSimular(clave)
+            }">
               <button type="button" class="btn-icono btn-info"
                 @click.stop="bocadillo?.alternarInfo(clave, valoresPorDefecto[clave]?.info, $event)">
                 <span class="material-symbols-outlined">info</span>
@@ -119,7 +169,7 @@ function descargar() {
             </div>
           </div>
 
-          <button type="submit" class="btn-primario btn-simular" :disabled="cargando">{{ cargando ?
+          <button type="submit" class="btn-primario btn-simular" :disabled="cargando || !puedeSimular">{{ cargando ?
             'Simulando...' : 'Simular' }}</button>
         </form>
       </aside>
@@ -131,7 +181,8 @@ function descargar() {
 
     <section class="zona-graficas flex-col">
       <header class="cabecera-graficas">
-        <button type="button" class="btn-icono" :disabled="!datos_simulados" @click="descargar">
+        <button type="button" class="btn-icono" :disabled="!simulacionVisible || !!detalle || cargando"
+          @click="descargar">
           <span class="material-symbols-outlined">download</span>
         </button>
         <button type="button" class="btn-icono" @click="sacarModelo">
@@ -142,7 +193,7 @@ function descargar() {
         </button>
       </header>
 
-      <GraficaSimulacion v-if="!cargando && !detalle && datos_simulados" ref="grafica" :datos="datos_simulados"
+      <GraficaSimulacion v-if="!cargando && !detalle && simulacionVisible" ref="grafica" :datos="simulacionVisible.datos"
         :titulo="props.modelo.nombre" />
       <div v-else class="placeholder-graficas flex-center">
         <p v-if="cargando">Ejecutando simulación...</p>
@@ -211,6 +262,12 @@ function descargar() {
   margin-top: 1rem;
 }
 
+.btn-info {
+  color: var(--color-primario);
+  flex-shrink: 0;
+}
+
+/* Campo estandar */
 .campo {
   display: flex;
   align-items: center;
@@ -221,9 +278,11 @@ function descargar() {
 
 .campo-nombre {
   flex-shrink: 0;
-  width: 46px;
+  width: 56px;
   font-weight: 600;
-  padding-right: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .campo input[type='number'] {
@@ -237,9 +296,30 @@ function descargar() {
   border-radius: 6px;
 }
 
-.btn-info {
+/* Campo simulado */
+.campo.cambio-simulado .campo-nombre {
   color: var(--color-primario);
-  flex-shrink: 0;
+  font-style: italic;
+}
+
+.campo.cambio-simulado input[type='number'] {
+  background-color: #ccf9e4;
+}
+
+/* Campo para simulado */
+.campo.cambio-para-simular .campo-nombre {
+  color: #d97706;
+  font-style: italic;
+}
+
+.campo.cambio-para-simular input[type='number'] {
+  background-color: #f7ecbc;
+}
+
+.btn-primario:disabled,
+.btn-icono:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .btn-simular {

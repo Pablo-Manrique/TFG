@@ -64,7 +64,7 @@
 
 .btn-primario:disabled,
 .btn-icono:disabled {
-  opacity: 0.65;
+  opacity: 0.5;
   color: var(--color-texto);
-  cursor: not-allowed;
+  cursor: default;
 }
