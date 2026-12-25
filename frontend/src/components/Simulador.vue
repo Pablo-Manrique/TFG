@@ -25,8 +25,14 @@ const parametros = ref({})
 const simulacionActual = shallowRef(null)
 const simulacionAnterior = shallowRef(null)
 
+const obtenerValorDefecto = (config) => {
+  if (!config) return undefined
+  if (config.multi) return config.valorDefecto ?? ''
+  return config.valorDefecto
+}
+
 const crearParametrosIniciales = () =>
-  Object.fromEntries(Object.entries(valoresPorDefecto.value).map(([clave, config]) => [clave, config.valorDefecto]))
+  Object.fromEntries(Object.entries(valoresPorDefecto.value).map(([clave, config]) => [clave, obtenerValorDefecto(config)]))
 
 // Comprueba si el parámetro ha sido modificado con respecto a la simulación anterior
 const cambioSimulado = (clave) => {
@@ -37,7 +43,7 @@ const cambioSimulado = (clave) => {
 // Comprueba si el parámetro ha sido modificado, pero todavía no simulado
 const cambioParaSimular = (clave) => {
   if (!(clave in valoresPorDefecto.value)) return false
-  const referencia = simulacionVisible.value ? simulacionVisible.value.parametros[clave] : valoresPorDefecto.value[clave].valorDefecto
+  const referencia = simulacionVisible.value ? simulacionVisible.value.parametros[clave] : obtenerValorDefecto(valoresPorDefecto.value[clave])
   return parametros.value[clave] !== referencia
 }
 
@@ -45,17 +51,27 @@ const cambioParaSimular = (clave) => {
 const puedeSimular = computed(() => {
   const claves = Object.keys(parametros.value)
   if (claves.length === 0) return false
+  if (claves.some(parametroInvalido)) return false
   if (!simulacionActual.value || detalle.value) return true
   return claves.some((clave) => cambioParaSimular(clave))
 })
+
+const parametroInvalido = (clave) => {
+  const valor = parametros.value[clave]
+  if (valor === '' || valor === null || valor === undefined) return true
+  if (!esMultiopcion(clave)) return typeof valor !== 'number' || !Number.isFinite(valor)
+  return false
+}
 
 const simulacionVisible = computed(() => 
   irAPrevia.value ? simulacionActual.value : simulacionAnterior.value
 )
 
 const cambiosSegunDefecto = computed(() =>
-  Object.keys(parametros.value).some((clave) => parametros.value[clave] !== valoresPorDefecto.value[clave]?.valorDefecto)
+  Object.keys(parametros.value).some((clave) => parametros.value[clave] !== obtenerValorDefecto(valoresPorDefecto.value[clave]))
 )
+
+const esMultiopcion = (clave) => Boolean(valoresPorDefecto.value[clave]?.multi)
 
 
 // NOTA: Guardar el modelo en public/data ayuda a una mejor escalabilidad en el despliegue
@@ -146,7 +162,7 @@ function descargar() {
       <aside v-show="vistaBarra" class="barra-params flex-col">
         <form class="formulario-params" @submit.prevent="simular">
           <div class="cabecera-params">
-            <h2 class="titulo-params">Parametros</h2>
+            <h2 class="titulo-params">Parámetros</h2>
             <button v-if="simulacionAnterior" type="button" class="btn-icono" @click="cambioParametros">
               <span class="material-symbols-outlined">{{ irAPrevia ? 'undo' : 'redo' }}</span>
             </button>
@@ -165,7 +181,11 @@ function descargar() {
                 <span class="material-symbols-outlined">info</span>
               </button>
               <label :for="`param-${clave}`" class="campo-nombre">{{ clave }}</label>
-              <input :id="`param-${clave}`" v-model.number="parametros[clave]" type="number" step="any" required />
+              <select v-if="esMultiopcion(clave)" :id="`param-${clave}`" v-model="parametros[clave]" required>
+                <option disabled hidden value="">Selecciona...</option>
+                <option v-for="opcion in valoresPorDefecto[clave]?.valores" :key="opcion" :value="opcion">{{ opcion }}</option>
+              </select>
+              <input v-else :id="`param-${clave}`" v-model.number="parametros[clave]" type="number" step="any" required />
             </div>
           </div>
 
@@ -285,7 +305,8 @@ function descargar() {
   white-space: nowrap;
 }
 
-.campo input[type='number'] {
+.campo input[type='number'],
+.campo select {
   flex: 1;
   min-width: 0;
   width: 100%;
@@ -296,13 +317,22 @@ function descargar() {
   border-radius: 6px;
 }
 
+.campo select:invalid {
+  color: var(--color-texto-tenue);
+}
+
+.campo select option:not(:disabled) {
+  color: var(--color-texto);
+}
+
 /* Campo simulado */
 .campo.cambio-simulado .campo-nombre {
   color: var(--color-primario);
   font-style: italic;
 }
 
-.campo.cambio-simulado input[type='number'] {
+.campo.cambio-simulado input[type='number'],
+.campo.cambio-simulado select {
   background-color: #ccf9e4;
 }
 
@@ -312,14 +342,9 @@ function descargar() {
   font-style: italic;
 }
 
-.campo.cambio-para-simular input[type='number'] {
+.campo.cambio-para-simular input[type='number'],
+.campo.cambio-para-simular select {
   background-color: #f7ecbc;
-}
-
-.btn-primario:disabled,
-.btn-icono:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .btn-simular {

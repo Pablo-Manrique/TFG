@@ -1,8 +1,4 @@
-{
-	"n_type": {
-		"valorDefecto": 0.007854,
-		"info": "Informacion del parametro"
-	},
+{ 
 	"tau_p": {
 		"valorDefecto": 50.0,
 		"info": "Informacion del parametro"
@@ -21,6 +17,11 @@
 	},
 	"i_ext": {
 		"valorDefecto": 2.5,
+		"info": "Informacion del parametro"
+	}, 
+	"types": {
+		"multi": true,
+		"valores": ["so", "n1m", "n2v", "n3t"],
 		"info": "Informacion del parametro"
 	}
 }
