@@ -19,7 +19,7 @@
 		"valorDefecto": 2.5,
 		"info": "Informacion del parametro"
 	}, 
-	"types": {
+	"type": {
 		"multi": true,
 		"valores": ["so", "n1m", "n2v", "n3t"],
 		"info": "Informacion del parametro"

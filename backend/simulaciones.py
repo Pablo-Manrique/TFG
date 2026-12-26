@@ -7,6 +7,10 @@ import numpy as np
 ROOT_DIR = Path(__file__).resolve().parent
 BUILD_DIR = ROOT_DIR / "build"
 
+class ErrorParametros(Exception):
+    def __init__(self):
+        super().__init__("La simulación ha generado valores NaN o Inf. Modelo muerto.")
+
 # TODO: Acutalmente no funcionan los parámetros de entrada
 def ejecutar_simulacion(
     ejecutable: str,
@@ -35,6 +39,10 @@ def ejecutar_simulacion(
         return None
 
     data = np.loadtxt(StringIO(result.stdout))
+
+    if not np.isfinite(data).all():
+        raise ErrorParametros()
+    
     resultado = {
         "tiempo": data[:, 0].tolist(),
         "v_soma": data[:, 1].tolist(),
