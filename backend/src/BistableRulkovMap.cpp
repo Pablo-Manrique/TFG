@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
   // De momento, las variables no las ponemos
   n.set(Neuron::x, 0.0);
   n.set(Neuron::y, 0.0);
-  n.set(Neuron::z, 0.0);
+  n.set(Neuron::sigma, 0.0);
 
   const double step = 0.001;
   double simulation_time = 100;

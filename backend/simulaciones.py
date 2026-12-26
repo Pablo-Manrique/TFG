@@ -10,7 +10,7 @@ BUILD_DIR = ROOT_DIR / "build"
 # TODO: Acutalmente no funcionan los parámetros de entrada
 def ejecutar_simulacion(
     ejecutable: str,
-    configuracion: Optional[dict[str, float]]
+    configuracion: Optional[dict[str, float | str]]
 ):
     ruta_exe = BUILD_DIR / ejecutable
 

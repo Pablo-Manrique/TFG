@@ -2,6 +2,9 @@
 #include <DifferentialNeuronWrapper.h>
 #include <RungeKutta4.h>
 #include <SystemWrapper.h>
+#include <algorithm>
+#include <iterator> 
+#include <stdexcept>
 #include <iostream>
 #include "args_parse.hpp"
 
@@ -9,8 +12,16 @@ typedef RungeKutta4 Integrator;
 typedef DifferentialNeuronWrapper<SystemWrapper<VavoulisModel<double>>, Integrator> Neuron;
 
 int main(int argc, char **argv) {
-  auto params = parse_args(argc, argv);
+  auto type = pop_arg(argc, argv, "type");
+  auto params = parse_args(argc, argv, "type");
 
+  std::vector<std::string> type_names = Neuron::TypeNames();
+  auto it = std::find(type_names.begin(), type_names.end(), *type);
+  if (it == type_names.end()) {
+    throw std::runtime_error("Tipo no válido: " + *type);
+  }
+
+  params["n_type"] = static_cast<double>(std::distance(type_names.begin(), it));
   auto args = build_model_args<Neuron>(params);
   double i_ext = params.at("i_ext");
 

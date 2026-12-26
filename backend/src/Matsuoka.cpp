@@ -1,4 +1,4 @@
-#include <MatsuokaModelModel.h>
+#include <MatsuokaModel.h>
 #include <DifferentialNeuronWrapper.h>
 #include <RungeKutta4.h>
 #include <SystemWrapper.h>
