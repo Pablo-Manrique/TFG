@@ -1,6 +1,7 @@
 from typing import Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.cors import CORSMiddleware
 from simulaciones import ejecutar_simulacion
 
 app = FastAPI(title="API de Simulación")
@@ -19,7 +20,7 @@ app.add_middleware(
 
 # Llamada POST para que se pueda usar el body
 @app.post("/simular/{modelo}")
-def lanzar_neurona(modelo: str, configuracion: Optional[dict[str, float]]):
+def lanzar_neurona(modelo: str, configuracion: Optional[dict[str, float | str]]):
     datos_n1m = ejecutar_simulacion(modelo, configuracion)
     if datos_n1m is None:
         raise HTTPException(status_code=500, detail="Error al ejecutar la simulación. Verifica que el ejecutable exista.")
