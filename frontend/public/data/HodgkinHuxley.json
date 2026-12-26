@@ -1,0 +1,34 @@
+{
+	"cm": {
+		"valorDefecto": 0.007854,
+		"info": "Informacion del parametro"
+	},
+	"vna": {
+		"valorDefecto": 50.0,
+		"info": "Informacion del parametro"
+	},
+	"vk": {
+		"valorDefecto": -77.0,
+		"info": "Informacion del parametro"
+	},
+	"vl": {
+		"valorDefecto": -54.387,
+		"info": "Informacion del parametro"
+	},
+	"gna": {
+		"valorDefecto": 0.94248,
+		"info": "Informacion del parametro"
+	},
+	"gk": {
+		"valorDefecto": 0.282744,
+		"info": "Informacion del parametro"
+	},
+	"gl": {
+		"valorDefecto": 0.0023562,
+		"info": "Informacion del parametro"
+	},
+	"i_ext": {
+		"valorDefecto": 2.5,
+		"info": "Informacion del parametro"
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"beta": {
+		"valorDefecto": 1.0,
+		"info": "Informacion del parametro"
+	},
+	"t1": {
+		"valorDefecto": 1.0,
+		"info": "Informacion del parametro"
+	},
+	"t2": {
+		"valorDefecto": 1.0,
+		"info": "Informacion del parametro"
+	},
+	"c": {
+		"valorDefecto": 1.0,
+		"info": "Informacion del parametro"
+	},
+	"i_ext": {
+		"valorDefecto": 2.5,
+		"info": "Informacion del parametro"
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"alpha": {
+		"valorDefecto": 3,
+		"info": "Informacion del parametro"
+	},
+	"mu": {
+		"valorDefecto": 0.001,
+		"info": "Informacion del parametro"
+	},
+	"sigma": {
+		"valorDefecto": 0.1,
+		"info": "Informacion del parametro"
+	},
+	"betae": {
+		"valorDefecto": 1,
+		"info": "Informacion del parametro"
+	},
+	"sigmae": {
+		"valorDefecto": 1,
+		"info": "Informacion del parametro"
+	},
+	"i_ext": {
+		"valorDefecto": 2.5,
+		"info": "Informacion del parametro"
+	}
+}
