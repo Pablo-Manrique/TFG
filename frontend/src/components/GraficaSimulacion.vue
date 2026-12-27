@@ -60,17 +60,16 @@ const dibujarGrafica = () => {
   Plotly.react(grafica.value, trazas, layout, config)
 }
 
-const descargarPng = (nombreArchivo = 'simulacion') => {
+const obtenerPng = async () => {
   if (!grafica.value) return
-  Plotly.downloadImage(grafica.value, {
+  return await Plotly.toImage(grafica.value, {
     format: 'png',
     width: 1400,
-    height: 600,
-    filename: nombreArchivo
+    height: 600
   })
 }
 
-defineExpose({ descargarPng })
+defineExpose({ obtenerPng })
 
 watch(() => [props.datos, props.titulo], dibujarGrafica, { deep: true })
 

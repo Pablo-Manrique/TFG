@@ -37,7 +37,7 @@ function cambiarVista(option) {
 
       <BotonDesplegable texto="Modelos" :opciones="options" @seleccionar="seleccionarModelo" />
 
-      <button type="button" class="btn-primario nav-button">Cargar Modelo</button>
+      <button type="button" class="btn-primario nav-button" @click="añadirModelo()">Cargar Modelo</button>
       <button type="button" class="btn-primario nav-button" @click="cambiarVista(false)">
         Tutorial
       </button>
